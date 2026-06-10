@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Voice AKT — Punjab's Political Voice</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0D0F14;
+  --ink2:#161B26;
+  --ink3:#1E2535;
+  --cyan:#00B4D8;
+  --cyan2:#0096B7;
+  --amber:#F5A623;
+  --amber2:#D48A0E;
+  --white:#FFFFFF;
+  --off:#F4F6FA;
+  --off2:#E8ECF4;
+  --muted:#7A8499;
+  --border:#2A3348;
+  --text:#E8EBF2;
+  --text2:#9BA3B8;
+  --green:#22C55E;
+  --red:#EF4444;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--ink);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--ink2)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ── WAVEFORM HERO ANIMATION ── */
+@keyframes wave{0%,100%{transform:scaleY(1)}50%{transform:scaleY(0.3)}}
+.waveform{display:flex;align-items:center;gap:3px;height:32px}
+.waveform span{
+  display:block;width:3px;background:var(--cyan);border-radius:2px;
+  animation:wave 1.2s ease-in-out infinite;
+}
+.waveform span:nth-child(1){height:8px;animation-delay:0s}
+.waveform span:nth-child(2){height:20px;animation-delay:.1s}
+.waveform span:nth-child(3){height:28px;animation-delay:.2s}
+.waveform span:nth-child(4){height:16px;animation-delay:.3s}
+.waveform span:nth-child(5){height:32px;animation-delay:.4s}
+.waveform span:nth-child(6){height:22px;animation-delay:.5s}
+.waveform span:nth-child(7){height:12px;animation-delay:.6s}
+.waveform span:nth-child(8){height:26px;animation-delay:.7s}
+.waveform span:nth-child(9){height:18px;animation-delay:.8s}
+.waveform span:nth-child(10){height:8px;animation-delay:.9s}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(13,15,20,0.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:60px;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{
+  background:var(--cyan);color:var(--ink);
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.82rem;
+  letter-spacing:.5px;padding:5px 9px;border-radius:4px;
+}
+.logo-text{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;
+  font-size:1.1rem;color:var(--white);letter-spacing:-.3px;
+}
+.logo-text span{color:var(--cyan)}
+.nav-tabs{display:flex;gap:4px;list-style:none}
+.nav-tab{
+  color:var(--text2);text-decoration:none;font-size:.82rem;
+  font-weight:500;letter-spacing:.3px;padding:6px 14px;
+  border-radius:4px;transition:all .2s;cursor:pointer;
+  border:none;background:none;
+}
+.nav-tab:hover,.nav-tab.active{background:rgba(0,180,216,.12);color:var(--cyan)}
+.nav-right{display:flex;gap:10px;align-items:center}
+.admin-btn{
+  background:transparent;border:1px solid var(--border);
+  color:var(--text2);font-size:.78rem;font-weight:500;
+  padding:6px 16px;border-radius:4px;cursor:pointer;
+  font-family:'Inter',sans-serif;transition:all .2s;
+}
+.admin-btn:hover{border-color:var(--amber);color:var(--amber)}
+.admin-btn.active{background:var(--amber);border-color:var(--amber);color:var(--ink);font-weight:600}
+
+/* ── HERO ── */
+.hero{
+  min-height:72vh;padding:100px 5% 60px;
+  background:var(--ink);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+}
+.hero-bg-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,180,216,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,180,216,.04) 1px, transparent 1px);
+  background-size:48px 48px;
+}
+.hero-glow{
+  position:absolute;top:-200px;right:-100px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,180,216,.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:2;max-width:680px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(0,180,216,.3);
+  background:rgba(0,180,216,.08);
+  color:var(--cyan);font-size:.72rem;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:5px 14px 5px 10px;border-radius:3px;margin-bottom:28px;
+}
+.hero h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;font-size:clamp(2.2rem,5vw,3.8rem);
+  color:var(--white);line-height:1.05;margin-bottom:18px;
+  letter-spacing:-1px;
+}
+.hero h1 em{font-style:italic;font-family:'Instrument Serif',serif;color:var(--cyan);font-weight:400;letter-spacing:0}
+.hero-sub{font-size:1rem;color:var(--text2);line-height:1.75;max-width:560px;margin-bottom:36px}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap}
+.h-stat{border-left:2px solid var(--cyan);padding-left:14px}
+.h-stat-n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.6rem;color:var(--white)}
+.h-stat-l{font-size:.72rem;color:var(--text2);letter-spacing:.8px;text-transform:uppercase;margin-top:3px}
+
+/* ── TICKER ── */
+.ticker-wrap{
+  background:rgba(245,166,35,.1);border-top:1px solid rgba(245,166,35,.2);
+  border-bottom:1px solid rgba(245,166,35,.2);
+  padding:10px 0;overflow:hidden;white-space:nowrap;
+}
+.ticker-label{
+  display:inline-block;background:var(--amber);color:var(--ink);
+  font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:3px 10px;margin-right:20px;border-radius:2px;
+}
+.ticker-inner{display:inline-block;animation:ticker 28s linear infinite}
+.ticker-inner:hover{animation-play-state:paused}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{
+  display:inline-block;font-size:.78rem;color:var(--amber);
+  font-weight:500;margin:0 40px;
+}
+.ticker-dot{color:var(--border);margin-right:40px}
+
+/* ── SECTION CONTAINER ── */
+.page{padding:72px 5%;max-width:1280px;margin:0 auto}
+.section-eye{font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+.section-h{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;
+  font-size:clamp(1.5rem,3vw,2.2rem);color:var(--white);margin-bottom:8px;
+}
+.section-rule{width:48px;height:2px;background:var(--cyan);margin-bottom:28px}
+
+/* ── TABS ── */
+.content-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:40px}
+.ctab{
+  padding:12px 20px;font-size:.82rem;font-weight:600;
+  cursor:pointer;color:var(--text2);background:none;border:none;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:all .2s;font-family:'Inter',sans-serif;
+  display:flex;align-items:center;gap:7px;
+}
+.ctab:hover{color:var(--white)}
+.ctab.active{color:var(--cyan);border-bottom-color:var(--cyan)}
+.ctab-count{
+  background:rgba(0,180,216,.15);color:var(--cyan);
+  font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:10px;
+}
+
+/* ── CARDS GRID ── */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.card{
+  background:var(--ink2);border:1px solid var(--border);
+  border-radius:8px;overflow:hidden;transition:border-color .2s,transform .2s;
+  cursor:pointer;
+}
+.card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.card-top{height:6px}
+.card-top.t-blog{background:var(--cyan)}
+.card-top.t-press{background:var(--amber)}
+.card-top.t-research{background:#A855F7}
+.card-top.t-feedback{background:var(--green)}
+.card-inner{padding:22px}
+.card-meta{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.cat-pill{
+  font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:3px 10px;border-radius:3px;
+}
+.cat-blog{background:rgba(0,180,216,.15);color:var(--cyan)}
+.cat-press{background:rgba(245,166,35,.15);color:var(--amber)}
+.cat-research{background:rgba(168,85,247,.15);color:#C084FC}
+.cat-feedback{background:rgba(34,197,94,.15);color:var(--green)}
+.card-date{font-size:.72rem;color:var(--muted)}
+.card h3{
+  font-family:'Space Grotesk',sans-serif;font-weight:600;
+  font-size:.98rem;color:var(--white);line-height:1.35;margin-bottom:10px;
+}
+.card p{font-size:.83rem;color:var(--text2);line-height:1.7;margin-bottom:14px}
+.card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+.read-btn{
+  font-size:.76rem;font-weight:600;color:var(--cyan);
+  background:none;border:none;cursor:pointer;
+  font-family:'Inter',sans-serif;display:flex;align-items:center;gap:4px;
+}
+.read-btn::after{content:'→'}
+.card-author{font-size:.72rem;color:var(--muted)}
+.card-tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tag{
+  font-size:.65rem;background:rgba(255,255,255,.05);
+  border:1px solid var(--border);color:var(--muted);
+  padding:2px 8px;border-radius:3px;
+}
+
+/* ── FEATURED CARD ── */
+.featured-card{
+  background:var(--ink2);border:1px solid var(--cyan);
+  border-radius:8px;padding:28px;margin-bottom:32px;
+  display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;
+  position:relative;overflow:hidden;cursor:pointer;
+}
+.featured-card::before{
+  content:'FEATURED';position:absolute;top:14px;right:14px;
+  font-size:.6rem;font-weight:700;letter-spacing:1.5px;
+  background:var(--cyan);color:var(--ink);padding:3px 8px;border-radius:2px;
+}
+.featured-card:hover{background:rgba(0,180,216,.06)}
+
+/* ── FEEDBACK FORM ── */
+.feedback-section{background:var(--ink2);border:1px solid var(--border);border-radius:8px;padding:32px;margin-top:40px}
+.feedback-section h3{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.1rem;color:var(--white);margin-bottom:6px}
+.feedback-section p{font-size:.85rem;color:var(--text2);margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:.76rem;font-weight:600;color:var(--text2);letter-spacing:.3px}
+input,textarea,select{
+  background:var(--ink3);border:1px solid var(--border);
+  color:var(--text);border-radius:5px;padding:10px 13px;
+  font-family:'Inter',sans-serif;font-size:.85rem;
+  transition:border-color .2s;
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cyan)}
+select option{background:var(--ink3)}
+textarea{min-height:100px;resize:vertical}
+.btn-submit{
+  background:var(--cyan);color:var(--ink);border:none;
+  padding:11px 28px;border-radius:5px;font-weight:700;
+  font-size:.88rem;cursor:pointer;font-family:'Inter',sans-serif;
+  transition:background .2s;margin-top:8px;
+}
+.btn-submit:hover{background:var(--cyan2)}
+
+/* ── FEEDBACK DISPLAY ── */
+.feedback-item{
+  background:var(--ink3);border:1px solid var(--border);
+  border-radius:6px;padding:18px;margin-bottom:14px;
+  border-left:3px solid var(--green);
+}
+.fi-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.fi-name{font-weight:600;font-size:.88rem;color:var(--white)}
+.fi-meta{font-size:.72rem;color:var(--muted)}
+.fi-text{font-size:.84rem;color:var(--text2);line-height:1.7}
+.fi-topic{
+  font-size:.65rem;font-weight:700;text-transform:uppercase;
+  background:rgba(34,197,94,.12);color:var(--green);
+  padding:2px 8px;border-radius:3px;margin-top:8px;display:inline-block;
+}
+.stars{color:var(--amber);font-size:.9rem;margin-top:4px}
+
+/* ── ADMIN PANEL ── */
+.admin-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);
+  z-index:300;display:flex;align-items:center;justify-content:center;
+  padding:20px;
+}
+.admin-modal{
+  background:var(--ink2);border:1px solid var(--border);
+  border-radius:12px;width:100%;max-width:900px;
+  max-height:90vh;overflow-y:auto;
+}
+.admin-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 24px;border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:var(--ink2);z-index:1;
+}
+.admin-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:var(--white)}
+.admin-tabs{display:flex;gap:4px;padding:16px 24px;border-bottom:1px solid var(--border)}
+.atab{
+  padding:8px 16px;font-size:.8rem;font-weight:600;border-radius:4px;
+  cursor:pointer;color:var(--text2);background:none;border:1px solid transparent;
+  font-family:'Inter',sans-serif;transition:all .2s;
+}
+.atab:hover{border-color:var(--border)}
+.atab.active{background:rgba(0,180,216,.15);color:var(--cyan);border-color:rgba(0,180,216,.3)}
+.admin-body{padding:24px}
+.publish-form{display:flex;flex-direction:column;gap:14px}
+.pf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pf-group{display:flex;flex-direction:column;gap:5px}
+.pf-label{font-size:.74rem;font-weight:600;color:var(--text2);letter-spacing:.3px}
+.pf-required{color:var(--amber);margin-left:3px}
+textarea.tall{min-height:140px}
+.tag-input-wrap{display:flex;gap:8px;flex-wrap:wrap;padding:8px;background:var(--ink3);border:1px solid var(--border);border-radius:5px}
+.tag-chip{
+  display:flex;align-items:center;gap:4px;
+  background:rgba(0,180,216,.12);border:1px solid rgba(0,180,216,.2);
+  color:var(--cyan);font-size:.72rem;padding:3px 8px;border-radius:3px;
+}
+.tag-chip button{background:none;border:none;color:var(--cyan);cursor:pointer;font-size:.75rem;padding:0 2px}
+.tag-input{border:none;background:none;color:var(--text);font-size:.82rem;padding:3px;min-width:80px;font-family:'Inter',sans-serif}
+.tag-input:focus{outline:none}
+.publish-btn{
+  background:var(--cyan);color:var(--ink);border:none;
+  padding:12px 24px;border-radius:5px;font-weight:700;font-size:.88rem;
+  cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s;align-self:flex-start;
+}
+.publish-btn:hover{background:var(--cyan2)}
+.publish-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ── ADMIN LIST ── */
+.admin-post-list{display:flex;flex-direction:column;gap:10px}
+.apl-item{
+  background:var(--ink3);border:1px solid var(--border);border-radius:6px;
+  padding:14px 18px;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;
+}
+.apl-info h4{font-size:.88rem;font-weight:600;color:var(--white);margin-bottom:4px}
+.apl-info p{font-size:.75rem;color:var(--muted)}
+.apl-actions{display:flex;gap:8px;flex-shrink:0}
+.del-btn{
+  background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.2);
+  color:var(--red);font-size:.76rem;font-weight:600;padding:5px 12px;
+  border-radius:4px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;
+}
+.del-btn:hover{background:rgba(239,68,68,.22)}
+
+/* ── LOGIN ── */
+.login-card{
+  background:var(--ink2);border:1px solid var(--border);
+  border-radius:10px;padding:40px;width:100%;max-width:380px;
+}
+.login-card h2{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--white);margin-bottom:6px;font-size:1.3rem}
+.login-card p{font-size:.84rem;color:var(--text2);margin-bottom:28px}
+.login-form{display:flex;flex-direction:column;gap:14px}
+.err-msg{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.2);color:#FCA5A5;font-size:.8rem;padding:10px 14px;border-radius:4px}
+
+/* ── FEEDBACK ADMIN ── */
+.fb-admin-item{
+  background:var(--ink3);border:1px solid var(--border);
+  border-radius:6px;padding:14px;margin-bottom:10px;
+}
+.fb-admin-item .fi-text{font-size:.82rem}
+.approve-btn{
+  background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.2);
+  color:var(--green);font-size:.72rem;font-weight:600;padding:4px 10px;
+  border-radius:3px;cursor:pointer;font-family:'Inter',sans-serif;
+}
+.status-pill{font-size:.65rem;font-weight:700;text-transform:uppercase;padding:2px 7px;border-radius:3px}
+.s-pending{background:rgba(245,166,35,.12);color:var(--amber)}
+.s-approved{background:rgba(34,197,94,.12);color:var(--green)}
+.close-btn{background:none;border:none;color:var(--text2);cursor:pointer;font-size:1.2rem;padding:4px;line-height:1}
+.close-btn:hover{color:var(--white)}
+
+/* ── SEARCH BAR ── */
+.search-row{display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap}
+.search-input{flex:1;min-width:200px}
+.filter-select{min-width:140px}
+
+/* ── EMPTY ── */
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-state .e-icon{font-size:2.5rem;margin-bottom:12px;opacity:.4}
+.empty-state p{font-size:.9rem}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:28px;right:28px;z-index:999;
+  background:var(--ink3);border:1px solid var(--cyan);
+  color:var(--cyan);font-size:.84rem;font-weight:600;
+  padding:12px 20px;border-radius:6px;
+  animation:slideIn .3s ease,fadeOut .3s ease 2.3s forwards;
+}
+@keyframes slideIn{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0;pointer-events:none}}
+
+/* ── ARTICLE VIEW ── */
+.article-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:250;
+  overflow-y:auto;padding:80px 5% 40px;
+}
+.article-inner{max-width:780px;margin:0 auto}
+.art-back{
+  background:none;border:none;color:var(--text2);cursor:pointer;
+  font-size:.82rem;font-family:'Inter',sans-serif;
+  display:flex;align-items:center;gap:6px;margin-bottom:24px;
+}
+.art-back:hover{color:var(--white)}
+.art-cat{font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+.art-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--white);line-height:1.15;margin-bottom:16px}
+.art-meta{font-size:.8rem;color:var(--muted);margin-bottom:32px;display:flex;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:20px}
+.art-body{font-size:.97rem;color:var(--text2);line-height:1.85}
+.art-body p{margin-bottom:20px}
+.art-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--border)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .cards-grid{grid-template-columns:1fr}
+  .form-row,.pf-row{grid-template-columns:1fr}
+  .featured-card{grid-template-columns:1fr}
+  .hero h1{font-size:2rem}
+  .nav-tabs{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a class="nav-logo" href="#" onclick="showTab('home')">
+    <div class="logo-mark">AKT</div>
+    <span class="logo-text">Voice <span>AKT</span></span>
+  </a>
+  <ul class="nav-tabs" id="nav-tabs">
+    <li><button class="nav-tab active" onclick="showTab('home')">Home</button></li>
+    <li><button class="nav-tab" onclick="showTab('blogs')">Blogs</button></li>
+    <li><button class="nav-tab" onclick="showTab('press')">Press</button></li>
+    <li><button class="nav-tab" onclick="showTab('research')">Research</button></li>
+    <li><button class="nav-tab" onclick="showTab('feedback')">Public Feedback</button></li>
+  </ul>
+  <div class="nav-right">
+    <button class="admin-btn" id="admin-btn" onclick="toggleAdmin()">⚙ Team Login</button>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-wrap" style="margin-top:60px">
+  <span class="ticker-label">LIVE</span>
+  <span class="ticker-inner" id="ticker-content">
+    <span class="ticker-item">📢 Voice AKT: Real voices, real issues, real Punjab</span>
+    <span class="ticker-dot">◆</span>
+    <span class="ticker-item">💬 Submit your feedback — your voice matters</span>
+    <span class="ticker-dot">◆</span>
+    <span class="ticker-item">📢 Voice AKT: Real voices, real issues, real Punjab</span>
+    <span class="ticker-dot">◆</span>
+    <span class="ticker-item">💬 Submit your feedback — your voice matters</span>
+    <span class="ticker-dot">◆</span>
+    <span class="ticker-item">📢 Voice AKT: Real voices, real issues, real Punjab</span>
+    <span class="ticker-dot">◆</span>
+    <span class="ticker-item">💬 Submit your feedback — your voice matters</span>
+    <span class="ticker-dot">◆</span>
+    <span class="ticker-item">📢 Voice AKT: Real voices, real issues, real Punjab</span>
+    <span class="ticker-dot">◆</span>
+    <span class="ticker-item">💬 Submit your feedback — your voice matters</span>
+    <span class="ticker-dot">◆</span>
+  </span>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="page-home">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="waveform"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      Punjab's Independent Political Voice
+    </div>
+    <h1>Where the <em>truth</em><br/>speaks loudest</h1>
+    <p class="hero-sub">Voice AKT publishes ground-level blogs, official press statements, public feedback, and deep research on the issues that define Punjab — from Sangrur's farms to state-wide policy.</p>
+    <div class="hero-stats" id="hero-stats">
+      <div class="h-stat"><div class="h-stat-n" id="stat-total">0</div><div class="h-stat-l">Total Posts</div></div>
+      <div class="h-stat"><div class="h-stat-n" id="stat-fb">0</div><div class="h-stat-l">Feedback Received</div></div>
+      <div class="h-stat"><div class="h-stat-n" id="stat-research">0</div><div class="h-stat-l">Research Pieces</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN PAGES -->
+<div id="page-content">
+
+  <!-- HOME LATEST -->
+  <div class="page" id="home-content">
+    <div class="section-eye">Latest Published</div>
+    <div class="section-h" id="featured-title">Featured Story</div>
+    <div class="section-rule"></div>
+    <div id="featured-area"></div>
+    <div class="section-eye" style="margin-top:48px">Recent Posts</div>
+    <div class="section-rule" style="margin-top:8px"></div>
+    <div class="cards-grid" id="home-grid"></div>
+  </div>
+
+  <!-- BLOGS -->
+  <div class="page" id="blogs-content" style="display:none">
+    <div class="section-eye">Blogs</div>
+    <div class="section-h">Editorial & Opinion</div>
+    <div class="section-rule"></div>
+    <div class="search-row">
+      <input type="text" class="search-input" id="blog-search" placeholder="Search blogs..." oninput="renderSection('blog')"/>
+      <select class="filter-select" id="blog-filter" onchange="renderSection('blog')">
+        <option value="">All Topics</option>
+        <option>Agriculture</option><option>Youth</option><option>Governance</option>
+        <option>Infrastructure</option><option>Education</option><option>Health</option>
+        <option>Environment</option><option>Social Justice</option>
+      </select>
+    </div>
+    <div class="cards-grid" id="blogs-grid"></div>
+  </div>
+
+  <!-- PRESS -->
+  <div class="page" id="press-content" style="display:none">
+    <div class="section-eye">Press</div>
+    <div class="section-h">Official Statements & Releases</div>
+    <div class="section-rule"></div>
+    <div class="search-row">
+      <input type="text" class="search-input" id="press-search" placeholder="Search press releases..." oninput="renderSection('press')"/>
+    </div>
+    <div class="cards-grid" id="press-grid"></div>
+  </div>
+
+  <!-- RESEARCH -->
+  <div class="page" id="research-content" style="display:none">
+    <div class="section-eye">Research</div>
+    <div class="section-h">Data, Analysis & Ground Reports</div>
+    <div class="section-rule"></div>
+    <div class="search-row">
+      <input type="text" class="search-input" id="research-search" placeholder="Search research..." oninput="renderSection('research')"/>
+    </div>
+    <div class="cards-grid" id="research-grid"></div>
+  </div>
+
+  <!-- FEEDBACK -->
+  <div class="page" id="feedback-content" style="display:none">
+    <div class="section-eye">Public Feedback</div>
+    <div class="section-h">Voices from the Ground</div>
+    <div class="section-rule"></div>
+    <div class="cards-grid" id="feedback-grid"></div>
+
+    <div class="feedback-section">
+      <h3>Share Your Feedback</h3>
+      <p>Your experience and opinion matter. Fill the form below — approved submissions appear on this page publicly.</p>
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" id="fb-name" placeholder="Full name"/></div>
+        <div class="form-group"><label>Village / City</label><input type="text" id="fb-location" placeholder="Where are you from?"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Topic</label>
+          <select id="fb-topic">
+            <option>Select a topic...</option>
+            <option>Roads & Infrastructure</option><option>Farming & MSP</option>
+            <option>Drug Problem</option><option>Healthcare</option>
+            <option>Education</option><option>Employment</option>
+            <option>Water & Environment</option><option>Corruption</option><option>General</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Your Rating</label>
+          <select id="fb-rating">
+            <option value="5">★★★★★ Excellent</option>
+            <option value="4">★★★★☆ Good</option>
+            <option value="3">★★★☆☆ Average</option>
+            <option value="2">★★☆☆☆ Poor</option>
+            <option value="1">★☆☆☆☆ Very Poor</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Your Feedback</label><textarea id="fb-text" placeholder="Share your experience, concern, or suggestion..."></textarea></div>
+      <button class="btn-submit" onclick="submitFeedback()">Submit Feedback</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ARTICLE OVERLAY -->
+<div class="article-overlay" id="article-overlay" style="display:none">
+  <div class="article-inner">
+    <button class="art-back" onclick="closeArticle()">← Back</button>
+    <div id="article-content"></div>
+  </div>
+</div>
+
+<!-- ADMIN OVERLAY -->
+<div class="admin-overlay" id="admin-overlay" style="display:none">
+  <div class="admin-modal">
+    <div class="admin-header">
+      <span class="admin-title" id="admin-modal-title">⚙ Voice AKT — Team Panel</span>
+      <button class="close-btn" onclick="closeAdmin()">✕</button>
+    </div>
+    <div id="admin-inner">
+      <!-- login / panel injected by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" style="display:none"></div>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let isLoggedIn = false;
+let adminTab = 'publish';
+let publishType = 'blog';
+let tagsList = [];
+let currentTab = 'home';
+let posts = [];
+let feedbacks = [];
+let viewingArticle = null;
+
+const ADMIN_PASS = 'voiceakt2024';
+
+// ─── STORAGE ─────────────────────────────────────────────────────────────────
+async function loadData() {
+  try {
+    const pr = await window.storage.get('voiceakt-posts');
+    if (pr) posts = JSON.parse(pr.value);
+  } catch(e) { posts = getDefaultPosts(); await saveData(); }
+  try {
+    const fr = await window.storage.get('voiceakt-feedbacks');
+    if (fr) feedbacks = JSON.parse(fr.value);
+  } catch(e) { feedbacks = []; }
+  renderAll();
+  updateStats();
+}
+
+async function saveData() {
+  try { await window.storage.set('voiceakt-posts', JSON.stringify(posts)); } catch(e){}
+}
+async function saveFeedbacks() {
+  try { await window.storage.set('voiceakt-feedbacks', JSON.stringify(feedbacks)); } catch(e){}
+}
+
+// ─── DEFAULT SEED DATA ────────────────────────────────────────────────────────
+function getDefaultPosts() {
+  return [
+    {id:'p1',type:'blog',title:'MSP as a Legal Right: Why Punjab\'s Farmers Cannot Wait',summary:'The AAP government\'s failure to deliver on MSP promises has pushed thousands of Malwa families to the brink. Congress\'s position is clear: statutory MSP is not a favour — it is a constitutional right.',body:'Punjab has long been India\'s grain bowl, but the farmers who till that soil are being crushed under debt, broken promises, and policy paralysis. When Congress demanded a legally guaranteed Minimum Support Price in its 2022 manifesto, it was not a slogan — it was a commitment rooted in three generations of lived experience in districts like Sangrur, Barnala, and Mansa.\n\nThe AAP government came to power promising to resolve the farmer debt crisis within six months. Two years on, not a single structural reform has been passed. The Bhagwant Mann administration has repeatedly deflected by blaming the Centre, yet has failed to even introduce a state-level MSP protection bill — something well within its legislative authority.\n\nThe numbers are stark. According to data compiled by Sangrur-based farmer organisations, over 2,100 farmer suicides were recorded in Punjab between 2020 and 2024. In Sangrur district alone, at least 340 families have lost their primary earners to farm-debt-related deaths in this period. These are not statistics — they are fathers, brothers, neighbours.\n\nThe Congress position is unambiguous: MSP must be guaranteed by law, covering all 23 notified crops, with a procurement obligation on the state. Half-measures and political theatre will not do. Farmers have waited long enough.',category:'Agriculture',author:'Vijay Inder Singla',date:'2026-06-08',tags:['MSP','Farmers','Punjab','Congress'],featured:true},
+    {id:'p2',type:'press',title:'Press Statement: Congress Condemns Withdrawal of Security from Opposition Leaders',summary:'The AAP government\'s decision to withdraw 127 personnel from opposition leaders is an act of political vendetta. Vijay Inder Singla demands immediate restoration of security cover for all concerned leaders.',body:'New Delhi / Chandigarh, June 5, 2026\n\nVijay Inder Singla, National Spokesperson of the All India Congress Committee, today issued a strongly worded statement condemning the Punjab government\'s withdrawal of security personnel from eight opposition politicians including himself.\n\n"This is not a security review — it is political intimidation," said Singla. "The AAP government is weaponising state machinery to silence dissenting voices ahead of the upcoming elections. This sets a dangerous precedent for democratic discourse in Punjab."\n\nSingla, who served as PWD Minister from 2018 to 2022, demanded that the Punjab Director General of Police immediately conduct a fresh threat assessment and restore adequate security cover to all affected leaders.\n\n"I have consistently received threat communications linked to my work exposing drug networks and infrastructure corruption during my tenure as minister. The state\'s responsibility to protect its citizens — regardless of political affiliation — does not expire with a change of government," he added.\n\nThe Congress party has written to the Governor of Punjab requesting an inquiry into the decision.',category:'Security',author:'AICC Media Cell',date:'2026-06-05',tags:['Security','AAP','Congress','Punjab'],featured:false},
+    {id:'p3',type:'research',title:'Groundwater Depletion in Sangrur: A 10-Year Data Analysis',summary:'A detailed analysis of borewell depth data, crop pattern shifts, and rainfall indices showing that Sangrur\'s aquifers could reach critical depletion levels within 8 years under the current paddy-wheat cycle.',body:'Introduction\n\nThis research brief compiles data from the Central Ground Water Board (CGWB), Punjab Agricultural University (PAU), and 14 ground surveys conducted across Sangrur\'s blocks between 2016 and 2026. The findings present an urgent picture of accelerating groundwater depletion driven by the paddy-wheat monoculture cycle.\n\nKey Findings\n\n1. Average borewell depth in the district increased from 180 feet in 2014 to 320 feet in 2024 — a 78% increase in one decade.\n2. In Sunam and Bhawanigarh blocks, farmers are now drilling to 400+ feet at significant cost, with roughly 1 in 5 borewells returning saline or unusable water.\n3. Paddy cultivation accounts for approximately 68% of total water extraction in the Kharif season. Diversification to maize, pulses, or vegetables — which PAU has recommended for over a decade — remains below 9% of total cultivated area.\n4. Rainfall deficits in 3 of the last 5 years have further stressed the aquifer recharge cycle.\n\nPolicy Recommendations\n\nThe research team recommends: (a) mandatory crop diversification incentives, (b) canal water restoration on degraded distributaries, (c) micro-irrigation subsidies for small farmers, and (d) penalisation of industrial water extraction that exceeds permitted limits.\n\nThis crisis requires political will, not just awareness campaigns.',category:'Environment',author:'Voice AKT Research Desk',date:'2026-06-01',tags:['Groundwater','Environment','Sangrur','Agriculture','Data'],featured:false},
+    {id:'p4',type:'blog',title:'The Youth Exodus: Why Educated Punjabis Keep Leaving',summary:'Over 40,000 students from Punjab migrate abroad every year. Until the state creates dignified employment at home, this exodus will continue draining communities like Sangrur of their most capable hands.',body:'Walk through Sunam or Dhuri on any weekday afternoon and the absences are louder than the people. Shops that belonged to young men now run on WhatsApp calls from Canada. Gurdwara announcements list families who have left for Australia, Germany, the UK.\n\nThis is Punjab\'s youth crisis — not the drug epidemic alone, but the slow haemorrhage of ambition from a land that cannot offer its most educated citizens a reason to stay.\n\nThe data from Chandigarh-based migration researchers is sobering. Between 2019 and 2025, Punjab contributed more overseas student visa applicants to Canada than any other Indian state for three consecutive years. This is not a compliment. It reflects a labour market so distorted that even graduates with professional degrees see no viable future in their home district.\n\nThe root causes are structural: no organised private sector jobs outside real estate and trade; government recruitment frozen or delayed by years; political appointments overwhelming meritocratic hiring; and a stigma around blue-collar skilled work that leaves ITI graduates unemployed while factories run short of machinists.\n\nThe Congress answer is not "Canada rok do." It is: fix the conditions that drive the departure. Legal MSP gives farmers purchasing power. Honest government procurement creates contractor jobs. Infrastructure investment generates engineering work. Education reform produces graduates who can contribute here. These are not separate agendas — they are the same agenda.',category:'Youth',author:'Voice AKT Editorial',date:'2026-05-28',tags:['Youth','Migration','Employment','Punjab'],featured:false},
+    {id:'p5',type:'press',title:'Singla Demands White Paper on Punjab Road Fund Expenditure 2022–2026',summary:'Congress leader demands full accounting of ₹8,400 crore allocated for road construction under the AAP government, citing widespread reports of substandard work and abandoned projects across Malwa.',body:'Chandigarh, May 20, 2026\n\nVijay Inder Singla today held a press conference at the Punjab Congress office in Chandigarh, calling on the AAP government to release a comprehensive white paper on road fund expenditure between March 2022 and May 2026.\n\n"The 2022–23 and 2023–24 Punjab budgets allocated a combined ₹8,400 crore toward road construction and repair. We have independently surveyed 214 road projects across Sangrur, Barnala, and Mansa districts. Of these, 78 are either incomplete, substandard, or have visible quality failures within 12 months of completion," Singla stated.\n\nHe presented photographs and field reports from 26 villages across Sunam and Bhawanigarh sub-divisions, showing road surfaces that had crumbled within one monsoon season.\n\n"As former PWD Minister, I built and oversaw roads that still stand. What we are seeing now is not a resource problem — it is a governance problem. Contractors are being protected, inspections are being faked, and public money is vanishing," he added.\n\nCongress has served a notice under the Punjab Right to Information Act seeking complete contractor records, quality certification documents, and inspection reports for all projects above ₹2 crore.\n\nSingla announced a district-level Jan Sunwai (public hearing) to be held in Sangrur on June 18, 2026, where affected residents can present their testimonies.',category:'Infrastructure',author:'Punjab Congress Media Cell',date:'2026-05-20',tags:['Roads','Infrastructure','AAP','Accountability'],featured:false},
+  ];
+}
+
+// ─── NAVIGATION ───────────────────────────────────────────────────────────────
+function showTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const tabs = ['home','blogs','press','research','feedback'];
+  tabs.forEach((t,i) => {
+    document.querySelectorAll('.nav-tab')[i]?.classList.toggle('active', t === tab);
+  });
+
+  const hero = document.querySelector('.hero');
+  const ticker = document.querySelector('.ticker-wrap');
+  if(tab === 'home') {
+    hero.style.display = 'flex';
+    document.getElementById('home-content').style.display = 'block';
+    document.getElementById('blogs-content').style.display = 'none';
+    document.getElementById('press-content').style.display = 'none';
+    document.getElementById('research-content').style.display = 'none';
+    document.getElementById('feedback-content').style.display = 'none';
+  } else {
+    hero.style.display = 'none';
+    document.getElementById('home-content').style.display = 'none';
+    document.getElementById('blogs-content').style.display = tab === 'blogs' ? 'block' : 'none';
+    document.getElementById('press-content').style.display = tab === 'press' ? 'block' : 'none';
+    document.getElementById('research-content').style.display = tab === 'research' ? 'block' : 'none';
+    document.getElementById('feedback-content').style.display = tab === 'feedback' ? 'block' : 'none';
+  }
+  renderSection(tab);
+  window.scrollTo(0,0);
+}
+
+// ─── RENDER ───────────────────────────────────────────────────────────────────
+function updateStats() {
+  document.getElementById('stat-total').textContent = posts.length;
+  document.getElementById('stat-fb').textContent = feedbacks.filter(f=>f.approved).length;
+  document.getElementById('stat-research').textContent = posts.filter(p=>p.type==='research').length;
+}
+
+function renderAll() {
+  renderSection('home');
+}
+
+function renderSection(tab) {
+  if(tab === 'home' || tab === 'home') renderHome();
+  if(tab === 'blog' || tab === 'blogs') renderGrid('blog','blogs-grid','blog-search','blog-filter');
+  if(tab === 'press') renderGrid('press','press-grid','press-search',null);
+  if(tab === 'research') renderGrid('research','research-grid','research-search',null);
+  if(tab === 'feedback') renderFeedbacks();
+}
+
+function renderHome() {
+  const featured = posts.find(p => p.featured) || posts[0];
+  const fa = document.getElementById('featured-area');
+  if(featured && fa) {
+    fa.innerHTML = featuredHTML(featured);
+  }
+  const grid = document.getElementById('home-grid');
+  if(!grid) return;
+  const recent = posts.filter(p => !p.featured).slice(0,6);
+  if(!recent.length) { grid.innerHTML = emptyHTML('No posts yet.'); return; }
+  grid.innerHTML = recent.map(p => cardHTML(p)).join('');
+}
+
+function renderGrid(type, gridId, searchId, filterId) {
+  const grid = document.getElementById(gridId);
+  if(!grid) return;
+  const q = document.getElementById(searchId)?.value?.toLowerCase() || '';
+  const f = filterId ? document.getElementById(filterId)?.value?.toLowerCase() : '';
+  let filtered = posts.filter(p => p.type === type);
+  if(q) filtered = filtered.filter(p => p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.tags?.some(t=>t.toLowerCase().includes(q)));
+  if(f) filtered = filtered.filter(p => p.category?.toLowerCase() === f || p.tags?.some(t=>t.toLowerCase()===f));
+  if(!filtered.length) { grid.innerHTML = emptyHTML('No posts found.'); return; }
+  grid.innerHTML = filtered.map(p => cardHTML(p)).join('');
+}
+
+function renderFeedbacks() {
+  const grid = document.getElementById('feedback-grid');
+  if(!grid) return;
+  const approved = feedbacks.filter(f => f.approved);
+  if(!approved.length) { grid.innerHTML = emptyHTML('No public feedback yet. Be the first!'); return; }
+  grid.innerHTML = approved.map(f => `
+    <div class="feedback-item" style="border-radius:8px;border:1px solid var(--border);background:var(--ink2);padding:20px">
+      <div class="fi-header">
+        <div>
+          <div class="fi-name">${esc(f.name)}</div>
+          <div class="fi-meta">${esc(f.location)} · ${f.date}</div>
+          <div class="stars">${'★'.repeat(f.rating)}${'☆'.repeat(5-f.rating)}</div>
+        </div>
+      </div>
+      <div class="fi-text" style="margin-top:10px">${esc(f.text)}</div>
+      <span class="fi-topic">${esc(f.topic)}</span>
+    </div>
+  `).join('');
+}
+
+function typeColor(type) {
+  return type==='blog'?'blog':type==='press'?'press':type==='research'?'research':'feedback';
+}
+function typeLabel(type) {
+  return type==='blog'?'Blog':type==='press'?'Press Release':type==='research'?'Research':'Update';
+}
+
+function cardHTML(p) {
+  const tc = typeColor(p.type);
+  const tags = (p.tags||[]).slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+  return `
+  <div class="card" onclick="openArticle('${p.id}')">
+    <div class="card-top t-${tc}"></div>
+    <div class="card-inner">
+      <div class="card-meta">
+        <span class="cat-pill cat-${tc}">${typeLabel(p.type)}</span>
+        <span class="card-date">${formatDate(p.date)}</span>
+      </div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.summary)}</p>
+      ${tags ? `<div class="card-tag-row">${tags}</div>` : ''}
+      <div class="card-footer">
+        <button class="read-btn">Read Full</button>
+        <span class="card-author">${esc(p.author||'')}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function featuredHTML(p) {
+  const tc = typeColor(p.type);
+  return `
+  <div class="featured-card" onclick="openArticle('${p.id}')">
+    <div>
+      <div class="card-meta" style="margin-bottom:10px">
+        <span class="cat-pill cat-${tc}">${typeLabel(p.type)}</span>
+        <span class="card-date">${formatDate(p.date)}</span>
+      </div>
+      <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.3rem;color:var(--white);margin-bottom:12px;line-height:1.25">${esc(p.title)}</h3>
+      <p style="font-size:.9rem;color:var(--text2);line-height:1.75;max-width:600px">${esc(p.summary)}</p>
+      <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+        ${(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}
+      </div>
+    </div>
+    <div style="text-align:right;flex-shrink:0">
+      <div style="font-size:.75rem;color:var(--muted);margin-bottom:6px">By ${esc(p.author||'')}</div>
+      <button class="read-btn" style="font-size:.82rem;padding:8px 16px;background:rgba(0,180,216,.1);border:1px solid rgba(0,180,216,.3);border-radius:4px;color:var(--cyan)">Read Article →</button>
+    </div>
+  </div>`;
+}
+
+function emptyHTML(msg) {
+  return `<div class="empty-state" style="grid-column:1/-1"><div class="e-icon">📭</div><p>${msg}</p></div>`;
+}
+
+// ─── ARTICLE VIEW ─────────────────────────────────────────────────────────────
+function openArticle(id) {
+  const p = posts.find(x => x.id === id);
+  if(!p) return;
+  const overlay = document.getElementById('article-overlay');
+  const tc = typeColor(p.type);
+  const bodyParagraphs = (p.body||'').split('\n\n').filter(Boolean).map(para=>`<p>${esc(para)}</p>`).join('');
+  document.getElementById('article-content').innerHTML = `
+    <div class="art-cat">${typeLabel(p.type)} · ${esc(p.category||'')}</div>
+    <h1 class="art-title">${esc(p.title)}</h1>
+    <div class="art-meta">
+      <span>By ${esc(p.author||'Voice AKT')}</span>
+      <span>${formatDate(p.date)}</span>
+    </div>
+    <div class="art-body">${bodyParagraphs}</div>
+    <div class="art-tags">${(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+  `;
+  overlay.style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+function closeArticle() {
+  document.getElementById('article-overlay').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// ─── FEEDBACK SUBMISSION ──────────────────────────────────────────────────────
+function submitFeedback() {
+  const name = document.getElementById('fb-name').value.trim();
+  const location = document.getElementById('fb-location').value.trim();
+  const topic = document.getElementById('fb-topic').value;
+  const rating = parseInt(document.getElementById('fb-rating').value);
+  const text = document.getElementById('fb-text').value.trim();
+  if(!name || !text || topic === 'Select a topic...') { showToast('Please fill in all required fields.'); return; }
+  const fb = { id:'fb'+Date.now(), name, location, topic, rating, text, date: today(), approved: false };
+  feedbacks.push(fb);
+  saveFeedbacks();
+  document.getElementById('fb-name').value='';
+  document.getElementById('fb-location').value='';
+  document.getElementById('fb-text').value='';
+  showToast('✓ Feedback submitted! It will appear after review.');
+}
+
+// ─── ADMIN ────────────────────────────────────────────────────────────────────
+function toggleAdmin() {
+  const o = document.getElementById('admin-overlay');
+  o.style.display = o.style.display === 'flex' ? 'none' : 'flex';
+  renderAdmin();
+}
+function closeAdmin() {
+  document.getElementById('admin-overlay').style.display = 'none';
+}
+
+function renderAdmin() {
+  const inner = document.getElementById('admin-inner');
+  if(!isLoggedIn) {
+    inner.innerHTML = `
+      <div style="padding:40px;display:flex;justify-content:center">
+        <div class="login-card">
+          <h2>Team Login</h2>
+          <p>Enter your team password to access the Voice AKT publishing panel.</p>
+          <div class="login-form">
+            <div class="form-group"><label>Password</label>
+              <input type="password" id="admin-pass" placeholder="Enter team password" onkeydown="if(event.key==='Enter')doLogin()"/>
+            </div>
+            <div id="login-err"></div>
+            <button class="btn-submit" onclick="doLogin()">Log In →</button>
+          </div>
+          <p style="font-size:.72rem;color:var(--muted);margin-top:16px;text-align:center">Only For Admins</p>
+        </div>
+      </div>`;
+  } else {
+    renderAdminPanel();
+  }
+}
+
+function doLogin() {
+  const pass = document.getElementById('admin-pass').value;
+  if(pass === ADMIN_PASS) {
+    isLoggedIn = true;
+    document.getElementById('admin-btn').classList.add('active');
+    document.getElementById('admin-btn').textContent = '⚙ Team Panel';
+    renderAdmin();
+  } else {
+    document.getElementById('login-err').innerHTML = `<div class="err-msg">Incorrect password. Try again.</div>`;
+  }
+}
+
+function renderAdminPanel() {
+  const inner = document.getElementById('admin-inner');
+  const tabs = [
+    {id:'publish',label:'+ Publish New'},
+    {id:'manage',label:'Manage Posts'},
+    {id:'feedbacks',label:'Feedback Queue'},
+  ];
+  const tabHtml = tabs.map(t=>`<button class="atab ${adminTab===t.id?'active':''}" onclick="setAdminTab('${t.id}')">${t.label}</button>`).join('');
+  inner.innerHTML = `
+    <div class="admin-tabs">${tabHtml}
+      <button class="atab" onclick="doLogout()" style="margin-left:auto;color:var(--red)">Log out</button>
+    </div>
+    <div class="admin-body" id="admin-tab-body"></div>
+  `;
+  renderAdminTab();
+}
+
+function setAdminTab(tab) {
+  adminTab = tab;
+  renderAdminPanel();
+}
+function doLogout() {
+  isLoggedIn = false;
+  document.getElementById('admin-btn').classList.remove('active');
+  document.getElementById('admin-btn').textContent = '⚙ Team Login';
+  renderAdmin();
+}
+
+function renderAdminTab() {
+  const body = document.getElementById('admin-tab-body');
+  if(adminTab === 'publish') renderPublishForm(body);
+  else if(adminTab === 'manage') renderManageList(body);
+  else if(adminTab === 'feedbacks') renderFeedbackAdmin(body);
+}
+
+// ── PUBLISH FORM ──────────────────────────────────────────────────────────────
+function renderPublishForm(body) {
+  tagsList = [];
+  body.innerHTML = `
+    <div class="publish-form" id="pub-form">
+      <div class="pf-row">
+        <div class="pf-group">
+          <div class="pf-label">Post Type <span class="pf-required">*</span></div>
+          <select id="pub-type" onchange="publishType=this.value">
+            <option value="blog">Blog / Opinion</option>
+            <option value="press">Press Release</option>
+            <option value="research">Research / Report</option>
+          </select>
+        </div>
+        <div class="pf-group">
+          <div class="pf-label">Category</div>
+          <select id="pub-category">
+            <option>Agriculture</option><option>Youth</option><option>Governance</option>
+            <option>Infrastructure</option><option>Education</option><option>Health</option>
+            <option>Environment</option><option>Social Justice</option><option>Security</option><option>General</option>
+          </select>
+        </div>
+      </div>
+      <div class="pf-group">
+        <div class="pf-label">Title <span class="pf-required">*</span></div>
+        <input type="text" id="pub-title" placeholder="Headline of the post..."/>
+      </div>
+      <div class="pf-group">
+        <div class="pf-label">Summary / Preview Text <span class="pf-required">*</span></div>
+        <textarea id="pub-summary" placeholder="1–3 sentence teaser shown on the cards..." style="min-height:70px"></textarea>
+      </div>
+      <div class="pf-group">
+        <div class="pf-label">Full Body Content <span class="pf-required">*</span></div>
+        <textarea id="pub-body" class="tall" placeholder="Write the full article here. Separate paragraphs with a blank line (double Enter). You can include headers by writing them on their own line."></textarea>
+      </div>
+      <div class="pf-row">
+        <div class="pf-group">
+          <div class="pf-label">Author Name</div>
+          <input type="text" id="pub-author" placeholder="e.g. Vijay Inder Singla"/>
+        </div>
+        <div class="pf-group">
+          <div class="pf-label">Date</div>
+          <input type="date" id="pub-date" value="${today()}"/>
+        </div>
+      </div>
+      <div class="pf-group">
+        <div class="pf-label">Tags (press Enter to add)</div>
+        <div class="tag-input-wrap" id="tag-wrap" onclick="document.getElementById('tag-inp').focus()">
+          <input class="tag-input" id="tag-inp" placeholder="Add tag..." onkeydown="handleTagKey(event)"/>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.84rem;color:var(--text2)">
+          <input type="checkbox" id="pub-featured" style="width:16px;height:16px"/> Mark as Featured Story
+        </label>
+      </div>
+      <div>
+        <button class="publish-btn" onclick="publishPost()">Publish Post →</button>
+      </div>
+    </div>`;
+}
+
+function handleTagKey(e) {
+  if(e.key === 'Enter' || e.key === ',') {
+    e.preventDefault();
+    const val = e.target.value.trim();
+    if(val && !tagsList.includes(val)) {
+      tagsList.push(val);
+      renderTagChips();
+    }
+    e.target.value = '';
+  }
+}
+function removeTag(t) {
+  tagsList = tagsList.filter(x => x !== t);
+  renderTagChips();
+}
+function renderTagChips() {
+  const wrap = document.getElementById('tag-wrap');
+  const inp = document.getElementById('tag-inp');
+  wrap.innerHTML = tagsList.map(t=>`<span class="tag-chip">${esc(t)}<button onclick="removeTag('${esc(t)}')" type="button">✕</button></span>`).join('');
+  wrap.appendChild(inp);
+}
+
+function publishPost() {
+  const title = document.getElementById('pub-title').value.trim();
+  const summary = document.getElementById('pub-summary').value.trim();
+  const body = document.getElementById('pub-body').value.trim();
+  const type = document.getElementById('pub-type').value;
+  const cat = document.getElementById('pub-category').value;
+  const author = document.getElementById('pub-author').value.trim() || 'Voice AKT Team';
+  const date = document.getElementById('pub-date').value || today();
+  const featured = document.getElementById('pub-featured').checked;
+
+  if(!title || !summary || !body) { showToast('Fill in Title, Summary, and Body.'); return; }
+
+  if(featured) posts.forEach(p => p.featured = false);
+
+  const post = {
+    id: 'p' + Date.now(),
+    type, title, summary, body, category: cat,
+    author, date, tags: [...tagsList], featured
+  };
+  posts.unshift(post);
+  saveData();
+  updateStats();
+  renderAll();
+  showToast('✓ Post published successfully!');
+  tagsList = [];
+  renderPublishForm(document.getElementById('admin-tab-body'));
+}
+
+// ── MANAGE LIST ───────────────────────────────────────────────────────────────
+function renderManageList(body) {
+  if(!posts.length) { body.innerHTML = '<p style="color:var(--muted);padding:20px">No posts yet.</p>'; return; }
+  body.innerHTML = `
+    <div class="admin-post-list">${posts.map(p => `
+      <div class="apl-item">
+        <div class="apl-info">
+          <h4>${esc(p.title)}</h4>
+          <p>${typeLabel(p.type)} · ${esc(p.category||'')} · ${formatDate(p.date)}${p.featured?' · ⭐ Featured':''}</p>
+        </div>
+        <div class="apl-actions">
+          <button class="approve-btn" onclick="toggleFeatured('${p.id}')">${p.featured?'Unfeature':'Set Featured'}</button>
+          <button class="del-btn" onclick="deletePost('${p.id}')">Delete</button>
+        </div>
+      </div>`).join('')}
+    </div>`;
+}
+
+function deletePost(id) {
+  posts = posts.filter(p => p.id !== id);
+  saveData(); updateStats(); renderAll();
+  renderAdminTab();
+  showToast('Post deleted.');
+}
+function toggleFeatured(id) {
+  posts.forEach(p => p.featured = false);
+  const p = posts.find(x => x.id === id);
+  if(p) p.featured = !p.featured;
+  saveData(); renderAll();
+  renderAdminTab();
+  showToast('Featured status updated.');
+}
+
+// ── FEEDBACK ADMIN ────────────────────────────────────────────────────────────
+function renderFeedbackAdmin(body) {
+  const pending = feedbacks.filter(f => !f.approved);
+  const approved = feedbacks.filter(f => f.approved);
+  body.innerHTML = `
+    <h3 style="font-family:'Space Grotesk',sans-serif;color:var(--white);margin-bottom:16px">Pending Review (${pending.length})</h3>
+    ${pending.length ? pending.map(f => `
+      <div class="fb-admin-item">
+        <div class="fi-header">
+          <div>
+            <div class="fi-name">${esc(f.name)} — ${esc(f.location)}</div>
+            <div class="fi-meta">${f.topic} · ${'★'.repeat(f.rating)} · ${f.date}</div>
+          </div>
+          <span class="status-pill s-pending">Pending</span>
+        </div>
+        <div class="fi-text">${esc(f.text)}</div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="approve-btn" onclick="approveFeedback('${f.id}')">✓ Approve & Publish</button>
+          <button class="del-btn" onclick="deleteFeedback('${f.id}')">Delete</button>
+        </div>
+      </div>`).join('') : '<p style="color:var(--muted);font-size:.84rem;margin-bottom:24px">No pending feedback.</p>'}
+    <h3 style="font-family:\'Space Grotesk\',sans-serif;color:var(--white);margin:24px 0 16px">Published (${approved.length})</h3>
+    ${approved.length ? approved.map(f => `
+      <div class="fb-admin-item" style="border-left-color:var(--cyan)">
+        <div class="fi-header">
+          <div><div class="fi-name">${esc(f.name)} — ${esc(f.location)}</div>
+          <div class="fi-meta">${f.topic} · ${'★'.repeat(f.rating)}</div></div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="status-pill s-approved">Live</span>
+            <button class="del-btn" onclick="deleteFeedback('${f.id}')">Remove</button>
+          </div>
+        </div>
+        <div class="fi-text">${esc(f.text)}</div>
+      </div>`).join('') : '<p style="color:var(--muted);font-size:.84rem">No approved feedback yet.</p>'}
+  `;
+}
+
+function approveFeedback(id) {
+  const f = feedbacks.find(x => x.id === id);
+  if(f) f.approved = true;
+  saveFeedbacks(); updateStats();
+  renderFeedbackAdmin(document.getElementById('admin-tab-body'));
+  renderSection('feedback');
+  showToast('✓ Feedback approved and published!');
+}
+function deleteFeedback(id) {
+  feedbacks = feedbacks.filter(f => f.id !== id);
+  saveFeedbacks(); updateStats();
+  renderFeedbackAdmin(document.getElementById('admin-tab-body'));
+  renderSection('feedback');
+  showToast('Feedback removed.');
+}
+
+// ─── HELPERS ──────────────────────────────────────────────────────────────────
+function esc(str) {
+  if(!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function today() {
+  return new Date().toISOString().split('T')[0];
+}
+function formatDate(d) {
+  if(!d) return '';
+  try {
+    return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  } catch(e) { return d; }
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(t._to);
+  t._to = setTimeout(() => { t.style.display = 'none'; }, 3000);
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+loadData();
+</script>
+</body>
+</html>
